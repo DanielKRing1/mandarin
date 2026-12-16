@@ -1,0 +1,25 @@
+{
+  "name": "say-less-mandarin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5184",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "preview": "vite preview --host 0.0.0.0 --port 5186 --strictPort",
+    "check": "npm test && npm run build",
+    "setup:models": "python3 scripts/setup-models.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.2",
+    "vitest": "5.0.3"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "pinyin-pro": "3.27.0"
+  }
+}

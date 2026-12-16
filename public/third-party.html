@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Say less · Open-source tools</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:760px;padding:32px 24px;margin:auto;color:#193d36;background:#f6f3eb}a{color:inherit}li{margin:16px 0}</style>
+<a href="/">← Back to learning</a><h1>Open-source tools & credits</h1>
+<p>Translation and speech run on this device. No text is sent to a translation or speech API. Model files load from this app’s server and are cached when browser storage permits.</p>
+<ul>
+<li><a href="https://huggingface.co/Helsinki-NLP/opus-mt-en-zh">Helsinki-NLP OPUS-MT English–Chinese</a>, converted to ONNX by <a href="https://huggingface.co/Xenova/opus-mt-en-zh">Xenova</a>. Apache 2.0. <a href="/licenses/OPUS-MT-model-card.md">Model card</a>.</li>
+<li><a href="https://github.com/huggingface/transformers.js">Transformers.js</a> and ONNX Runtime Web run translation in a browser worker. Apache 2.0 / MIT.</li>
+<li><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro 82M v1.0</a>, with the Mandarin Xiaobei voice, through <a href="https://github.com/k2-fsa/sherpa-onnx">Sherpa-ONNX 1.13.8</a>. <a href="/licenses/Kokoro-Apache-2.0.txt">Model license</a> · <a href="/licenses/sherpa-onnx-Apache-2.0.txt">Runtime license</a>. Runtime release and reproducible source: <a href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8">upstream release</a>.</li>
+<li>The Sherpa package includes <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> components under <a href="/licenses/espeak-ng-GPL-3.0.txt">GPL 3.0</a>, plus its upstream dependencies. The distributed runtime is unmodified.</li>
+<li><a href="https://github.com/zh-lx/pinyin-pro">pinyin-pro</a> supplies tone-marked pronunciation. <a href="/licenses/pinyin-pro-MIT.txt">MIT license</a>.</li>
+<li><a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>, published by MDBG and maintained by the community, supplies dictionary meanings. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Our adaptation indexes entries by simplified headword, retaining readings and definitions; this dictionary adaptation remains under that license. <a href="/data/CEDICT-LICENSE.txt">Snapshot metadata and attribution</a> · <a href="/data/cedict.json">adapted data</a>.</li>
+</ul>
+<p>The 24 starter phrases are authored practice material, not verified viral quotations. Machine translations, pinyin conversion, word segmentation and dictionary glosses can be wrong. No native-speaker review or pronunciation scoring is implied.</p>

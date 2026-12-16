@@ -1,0 +1,61 @@
+import type { Word, Phrase, Category } from './domain';
+
+// Authored practice examples, not claims of verbatim viral quotations or native review.
+const entries = [
+  ['wo','wǒ','我','I / me'], ['ni','nǐ','你','you'], ['ta','tā','他','he / him'],
+  ['zhe','zhè','这','this'], ['ye','yě','也','also / even'], ['tai','tài','太','so / too'],
+  ['le','le','了','marks a change or completes an expression'], ['ba','ba','吧','softens a statement or adds a guess'], ['ma','ma','吗','makes a yes/no question'],
+  ['de','de','的','connects a description to what it describes'], ['zhen','zhēn','真','really'], ['zhende','zhēnde','真的','really / seriously'],
+  ['shi','shì','是','to be'], ['bu','bù','不','not'], ['bie','bié','别',"don’t"], ['kuai','kuài','快','almost / about to'],
+  ['yao','yào','要','want / about to'], ['bei','bèi','被','introduces what happens to someone'], ['you','yǒu','有','have'], ['mei','méi','没','not have / did not'],
+  ['qian','qián','钱','money'], ['naozi','nǎozi','脑子','brain'], ['jintian','jīntiān','今天','today'], ['yijing','yǐjīng','已经','already'],
+  ['you-again','yòu','又','again'], ['kaishi','kāishǐ','开始','start'], ['shangban','shàngbān','上班','go to work'], ['xiaban','xiàbān','下班','finish work'],
+  ['xiang','xiǎng','想','want to / think'], ['zhi','zhǐ','只','only'], ['tangping','tǎngpíng','躺平','lie flat; opt out of the grind'], ['bailan','bǎilàn','摆烂','give up trying; let it fall apart'],
+  ['lipu','lípǔ','离谱','absurd / way out of line'], ['wuyu','wúyǔ','无语','speechless'], ['haoxiao','hǎoxiào','好笑','funny'], ['gaoxiao','gǎoxiào','搞笑','joke around / be funny'],
+  ['xiaosi','xiàosǐ','笑死','die laughing; laugh really hard'], ['esi','èsǐ','饿死','starve to death; be starving'], ['leisi','lèisǐ','累死','be exhausted to death'],
+  ['qisi','qìsǐ','气死','be furious; drive someone mad'], ['jiu','jiù','就','just / then'], ['zai','zài','在','at / in; doing something now'],
+  ['zhuang','zhuāng','装','pretend / put on an act'], ['dong','dǒng','懂','understand'], ['haishi','háishi','还是','still / after all'],
+  ['neng','néng','能','can / be able to'], ['zheyang','zhèyàng','这样','like this'], ['caozuo','cāozuò','操作','move / maneuver'], ['a','a','啊','adds emphasis or emotion'],
+  ['hao','hǎo','好','good / okay'], ['xing','xíng','行','okay / works'], ['shuo','shuō','说','say'], ['dou','dōu','都','all / entirely'],
+  ['dui','duì','对','right / correct'], ['shui','shuí','谁','who'], ['jiu-help','jiù','救','save / help'], ['ming','mìng','命','life'],
+  ['chigua','chīguā','吃瓜','watch the drama; enjoy the gossip'], ['qunzhong','qúnzhòng','群众','the crowd / onlookers'], ['zhishi','zhǐshì','只是','just / merely'],
+  ['yige','yí ge','一个','a / one'], ['deng','děng','等','wait'], ['yixia','yíxià','一下','a little / for a moment'], ['xian','xiān','先','first'],
+  ['huan','huǎn','缓','recover / take a breath'], ['peng','péng','朋','friend (part of péngyou)'], ['pengyou','péngyou','朋友','friend'],
+  ['zhenxiang','zhēnxiāng','真香','actually great, despite what I said before'], ['ranhou','ránhòu','然后','then / and then'], ['ne','ne','呢','adds a question or continuing tone'],
+  ['renzhen','rènzhēn','认真','serious / earnest'], ['jia','jiǎ','假','fake / false'], ['haoba','hǎo ba','好吧','fine / all right'],
+  ['fule','fú le','服了','I give up; you’ve got me'], ['shuijiao','shuìjiào','睡觉','sleep'], ['chi','chī','吃','eat'], ['fan','fàn','饭','meal / rice'],
+  ['gui','guì','贵','expensive'], ['qiong','qióng','穷','broke / poor'], ['keshi','kěshì','可是','but'], ['haixiang','hái xiǎng','还想','still want to'],
+  ['shijie','shìjiè','世界','world'], ['feng','fēng','疯','crazy'], ['ganma','gànmá','干嘛','do what / why'], ['lai','lái','来','come'],
+  ['qiu','qiú','求','beg / ask for'], ['fangguo','fàngguò','放过','let someone off / leave alone'], ['fangjia','fàngjià','放假','take a holiday / have time off'],
+  ['genben','gēnběn','根本','at all / simply'], ['buti','bú tí','不提',"don’t bring it up"], ['nengbu','néng bu','能不','can you not'],
+] as const;
+export const words: Word[] = entries.map(([id,pinyin,text,meaning]) => ({ id,pinyin,text,meaning }));
+const make = (id: string, category: Category, ids: string, english: string, context: string): Phrase => ({ id,category,words:ids.split(' '),english,context });
+export const phrases: Phrase[] = [
+  make('brain','Mood','wo de naozi yijing xiaban le','My brain has already clocked out.','For when your body is present but absolutely nobody is home upstairs.'),
+  make('ridiculous','Reactions','zhe ye tai lipu le ba','This is actually ridiculous.','A dramatic reaction to something absurd. Playful or genuinely annoyed.'),
+  make('laugh','Drama','wo zhende kuai xiaosi le','I’m actually dying laughing.','Exaggeration, obviously. For the clip you’ve watched seventeen times.'),
+  make('gossip','Reactions','wo zhishi yige chigua qunzhong','I’m just here for the drama.','Chīguā literally means “eat melon.” Here, you’re an entertained onlooker.'),
+  make('act','Roasts','ni ke shi zhen neng zhuang','You really know how to put on an act.','A pointed roast. Use with friends who are in on the joke.'),
+  make('starving','Drama','wo kuai esi le','I’m about to starve to death.','The very reasonable response to waiting five extra minutes for lunch.'),
+  make('flat','Mood','wo jintian zhi xiang tangping','Today I just want to opt out.','Tǎngpíng literally means “lie flat”: no more competing, no more hustle.'),
+  make('speechless','Reactions','wo zhende shi wuyu le','I’m genuinely speechless.','When the situation is so ridiculous that words have left the chat.'),
+  make('serious','Roasts','ni shi renzhen de ma','Are you being serious?','Disbelief, sincerity, or a gentle roast. Your delivery does the work.'),
+  make('laughing-at','Roasts','ni shi lai gaoxiao de ba','You’re here to joke around, right?','A teasing response to a spectacularly unserious suggestion.'),
+  make('giveup','Mood','wo yijing kaishi bailan le','I’ve officially started giving up.','Bǎilàn is deliberately letting things slide rather than trying to fix them.'),
+  make('expensive','Drama','zhe ye tai gui le ba','Why is this so ridiculously expensive?','For a price tag that feels like a personal attack.'),
+  make('genius','Reactions','haishi ni zui dong wo','You really get me best.','Genuine appreciation—or affectionate sarcasm between friends.'),
+  make('fine','Roasts','xing ni shuo de dou dui','Fine. Everything you say is right.','Can be sincere, but with a deadpan delivery it says “I’m done arguing.”'),
+  make('breathe','Mood','deng yixia wo xian huan yixia','Wait, give me a second to recover.','For processing shocking gossip or surviving an unbelievably bad joke.'),
+  make('tired','Drama','wo zhende kuai leisi le','I’m actually exhausted to death.','Dramatic complaining after work, exercise, or one mildly inconvenient errand.'),
+  make('plot','Reactions','ranhou ne ni you ganma le','And then? What did you do next?','When you are extremely invested in your friend’s questionable decisions.'),
+  make('sleep','Mood','wo bu xiang shangban wo xiang shuijiao','I don’t want to work. I want to sleep.','An extremely relatable declaration with no complicated backstory.'),
+  make('leave-me','Drama','qiu ni le fangguo wo ba','I’m begging you. Give me a break.','Playful pleading, or a real request to stop. Context matters.'),
+  make('world','Reactions','zhe ge shijie shi bu shi feng le','Has the world gone completely mad?','A dramatic reaction to whatever fresh nonsense just appeared.'),
+  make('broke','Mood','wo mei qian keshi wo haixiang chi','I’m broke, but I still want food.','For when your appetite and your bank balance disagree.'),
+  make('move','Reactions','hai neng zheyang caozuo a','Wait, you can actually do that?','Surprise at a clever trick or a completely questionable move.'),
+  make('angry','Drama','wo kuai bei ni qisi le','You’re actually driving me mad.','More confrontational. Keep the joking tone clear if you’re teasing.'),
+  make('changed','Reactions','haoba zhe zhende shi zhenxiang','Fine. This is actually pretty great.','Zhēnxiāng is the “I take it back” reaction after liking something you dismissed.'),
+];
+// Common short words shared by the examples; kept as separate vocabulary identities.
+words.push({id:'ke',pinyin:'kě',text:'可',meaning:'really / certainly (emphasis)'},{id:'zui',pinyin:'zuì',text:'最',meaning:'most / best'},{id:'ge',pinyin:'ge',text:'个',meaning:'a general counting word'},{id:'hai',pinyin:'hái',text:'还',meaning:'still / also / even'});

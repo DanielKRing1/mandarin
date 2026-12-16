@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.npm-cache/
+test-results/
+playwright-report/
+.audio-work/
+
+.model-downloads/
+public/models/
+public/vendor/
+public/data/cedict.json
