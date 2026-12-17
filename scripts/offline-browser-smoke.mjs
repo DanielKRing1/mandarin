@@ -14,7 +14,7 @@ const nextRoute='/releases/files/smoke-' + next + '.html';
 const oldHtml=await readFile(dir+old.routes['/'],'utf8');
 const html=oldHtml.replace('</head>', '<meta name="qa-release" content="new"></head>');
 assert.notEqual(oldHtml,html);
-const routes={...old.routes,'/':nextRoute};
+const routes=Object.fromEntries(Object.entries(old.routes).map(([path, asset]) => [path, asset === old.routes['/'] ? nextRoute : asset]));
 const nextManifest={...old,version:next,routes,assets:[...old.assets.filter(asset=>asset.url!==old.routes['/']),{url:nextRoute,bytes:Buffer.byteLength(html),sha256:hash(html)}]};
 let phase='old';
 let offline=false;
