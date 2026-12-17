@@ -27,6 +27,24 @@ export class UpdateService {
     } finally { this.busy = false; }
   }
 
+  /** Select only a completely saved release; open tabs keep their current code. */
+  async stageUpdate(progress: (message: string) => void): Promise<'current' | 'staged'> {
+    if (this.busy) throw Error('An update is already in progress.');
+    this.busy = true;
+    try {
+      const latest = await this.assets.latest();
+      if (latest === this.runningVersion) return 'current';
+      const status = await this.assets.status();
+      if (status.selected !== latest || !status.complete) {
+        await this.assets.install(latest, progress);
+        // A newer deployment could arrive while files are downloading.
+        if (await this.assets.latest() !== latest) return 'current';
+        await this.assets.select(latest);
+      }
+      return 'staged';
+    } finally { this.busy = false; }
+  }
+
   async update(save: () => Promise<void>, restart: () => void, progress: (message: string) => void): Promise<void> {
     if (this.busy) throw Error('An update is already in progress.');
     this.busy = true;
