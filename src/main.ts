@@ -85,6 +85,25 @@ function showUpdate(message: string) {
   const button = root.querySelector<HTMLButtonElement>('[data-update]');
   if (button) button.disabled = updateBusy;
 }
+function saveStudyPosition() {
+  studyPosition.save({tab,category,index,slow,query,savedWordsOnly,scrollY:window.scrollY});
+}
+const updateCheckInterval = 5 * 60_000;
+let lastBackgroundCheck = -Infinity;
+async function stageAvailableUpdate(force = false) {
+  if (!updates || updateBusy || document.hidden || !navigator.onLine) return;
+  const now = Date.now();
+  if (!force && now - lastBackgroundCheck < updateCheckInterval) return;
+  lastBackgroundCheck = now;
+  updateBusy = true;
+  const previous = updateMessage;
+  showUpdate(previous);
+  try {
+    const result = await updates.stageUpdate(showUpdate);
+    showUpdate(result === 'staged' ? 'Update saved. It will open the next time you reload or reopen the app.' : previous);
+  } catch { showUpdate(previous); } // Manual retry reports details; keep background failures quiet.
+  finally { updateBusy = false; showUpdate(updateMessage); }
+}
 async function applyUpdate() {
   if (!updates || updateBusy) return;
   const pauseStudy = (paused: boolean) => root.querySelectorAll<HTMLElement>('header, main > :not(.offline-controls), dialog').forEach(el => {el.inert = paused;});
@@ -92,7 +111,7 @@ async function applyUpdate() {
   try {
     await updates.update(async () => {
       session.checkpoint();
-      studyPosition.save({tab,category,index,slow,query,savedWordsOnly,scrollY:window.scrollY});
+      saveStudyPosition();
     }, () => location.reload(), showUpdate);
   } catch (error) { showUpdate(error instanceof Error ? error.message : 'Update failed. This page will stay open.'); }
   finally { updateBusy = false; pauseStudy(false); showUpdate(updateMessage); }
@@ -165,7 +184,20 @@ root.addEventListener('click', event => {
   else if ('finishReview' in d) { closeModal(); render(); }
 });
 root.addEventListener('input', event => { const input=event.target as HTMLInputElement; if(input.id==='word-search') { query=input.value; document.querySelector('#word-results')!.innerHTML=wordRows(); } else if(input.id==='custom-meaning') { customMeaning=input.value; translation=undefined; const preview=document.querySelector('#translation-preview'); if(preview)preview.innerHTML=''; } else if(input.id==='builder-search') document.querySelector('#word-bank')!.innerHTML=bankHtml(input.value); });
-window.addEventListener('pagehide',()=>{speech.stop();translator.cancel();});
+window.addEventListener('pagehide',()=>{
+  try { saveStudyPosition(); } catch { /* Saved phrases use their own storage. */ }
+  speech.stop();
+  translator.cancel();
+});
 render();
 if (restoredPosition) requestAnimationFrame(() => window.scrollTo({top:restoredPosition.scrollY}));
-if (updates) void updates.initialize(showUpdate).catch(error => showUpdate(`Offline setup incomplete: ${error instanceof Error ? error.message : 'Please retry.'}`)).finally(() => { updateBusy = false; showUpdate(updateMessage); });
+if (updates) {
+  void updates.initialize(showUpdate).catch(error => showUpdate(`Offline setup incomplete: ${error instanceof Error ? error.message : 'Please retry.'}`)).finally(() => {
+    updateBusy = false;
+    showUpdate(updateMessage);
+    void stageAvailableUpdate();
+  });
+  window.addEventListener('online', () => void stageAvailableUpdate(true));
+  document.addEventListener('visibilitychange', () => void stageAvailableUpdate());
+  window.setInterval(() => void stageAvailableUpdate(), updateCheckInterval);
+}
