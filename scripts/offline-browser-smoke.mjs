@@ -47,6 +47,7 @@ try {
   const page=await context.newPage();
   page.setDefaultTimeout(15000);
   const status=page.locator('[data-update-status]');
+  const savedPhrase=page.locator('.saved-card [data-save][aria-pressed=true]');
   const initialCheck = page.waitForResponse(r=>r.url()===origin+'/latest.json');
   await page.goto(origin);
   await page.waitForFunction(()=>document.querySelector('[data-update-status]')?.textContent.includes('Ready to open offline'));
@@ -54,7 +55,8 @@ try {
   await page.waitForFunction(()=>!document.querySelector('[data-update]')?.disabled);
   await page.locator('[data-save]').first().click();
   await page.locator('[data-tab=saved]').first().click();
-  assert(await page.locator('[data-save]').count()>0);
+  await savedPhrase.waitFor();
+  assert.equal(await savedPhrase.count(),1);
   phase='broken';
   const broken=page.waitForResponse(r=>r.url()===origin+nextRoute);
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
@@ -65,12 +67,14 @@ try {
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await page.waitForFunction(()=>document.querySelector('[data-update-status]')?.textContent.includes('Update saved.'));
   assert.equal(await page.locator('meta[name="qa-release"]').count(),0);
-  assert(await page.locator('[data-save]').count()>0);
+  await savedPhrase.waitFor();
+  assert.equal(await savedPhrase.count(),1);
   offline=true;
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});
   assert.equal(await page.locator('meta[name="qa-release"]').getAttribute('content'),'new');
-  assert(await page.locator('[data-save]').count()>0);
+  await savedPhrase.waitFor();
+  assert.equal(await savedPhrase.count(),1);
   assert(await status.count()>0);
   const optional = requests.filter(({path})=>/^\/(models|vendor)\//.test(path));
   assert.deepEqual(optional,[]);
