@@ -58,9 +58,12 @@ try {
   await savedPhrase.waitFor();
   assert.equal(await savedPhrase.count(),1);
   phase='broken';
-  const broken=page.waitForResponse(r=>r.url()===origin+nextRoute);
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
-  await broken;
+  // The worker fetches the release asset, so it is not a page response event.
+  for (let i=0; i<150 && !requests.some(x=>x.phase==='broken' && x.path===nextRoute); i++) {
+    await new Promise(resolve=>setTimeout(resolve,100));
+  }
+  assert(requests.some(x=>x.phase==='broken' && x.path===nextRoute), 'worker fetched the corrupt fixture');
   await page.waitForFunction(()=>!document.querySelector('[data-update]')?.disabled);
   assert.equal(await page.locator('meta[name="qa-release"]').count(),0);
   phase='new';
